@@ -12,7 +12,7 @@
 
 - **在线体验**：<https://app-f159dfhh1jwh.miaoda.online/>
   - 管理员体验账号 `admin_demo`，三种身份共用密码 `demo123456`（登录时需选择与账号匹配的身份入口）
-- **交互演示 Demo**：`01_邻里守望_AI项目/02_Demo/社区应急响应平台-AI项目演示Demo.html`，单文件，双击即可离线打开（GitHub 网页只显示源码，需下载后打开）
+- **交互演示 Demo**：`01_Demo/社区应急响应平台-AI项目演示Demo.html`，单文件，双击即可离线打开（GitHub 网页只显示源码，需下载后打开）
 
 问题起点很具体：晚上七点 8 号楼地下车库进水，业主群刷了两百多条消息——水到脚踝了、物业电话打不通、还有老人困在车库边上。所有人都在问「谁先去」。
 
@@ -38,20 +38,27 @@
 
 ```
 .
-├── 01_邻里守望_AI项目/
-│   └── 02_Demo/              最终 AI 项目演示 Demo（单文件 HTML）
-└── 02_深度学习实验/
-    ├── 实验01_郑凯文/        报告（pdf/docx）+ code + results
+├── 01_Demo/                    最终 AI 项目演示 Demo（单文件 HTML）
+├── 02_实验报告/                 深度学习四次实验报告
+│   ├── 实验01_郑凯文/          报告.pdf + 报告.docx
+│   ├── 实验02_郑凯文/
+│   ├── 实验03_郑凯文/
+│   └── 实验04_郑凯文/
+└── 03_实验代码/                 深度学习四次实验完整代码与运行结果
+    ├── requirements.txt
+    ├── 实验01_郑凯文/          code/ + results/ + vm_rerun/
     ├── 实验02_郑凯文/
     ├── 实验03_郑凯文/
     └── 实验04_郑凯文/
 ```
 
+三块内容按提交顺序排列：Demo → 实验报告 → 实验代码，报告与代码完全分开。
+
 技术栈：前端 React + Vite + Tailwind；后端 Supabase（Postgres + Realtime + Storage）；服务端 10 个 Edge Functions；地图高德 JS API + URI 导航；大模型实时调用。系统规模：19 个页面（业务 16 个）、6 张数据表，当前线上版本 v37。
 
 ## 四、深度学习实验部分
 
-`02_深度学习实验/` 收录 2026 年秋《深度学习》课程四次实验的提交材料，每次实验包含 `报告.pdf`（另有 docx 源文件）、`code/` 与 `results/`。四份报告的页脚均标注了本仓库地址，可用于与报告存档互相核对。
+`02_实验报告/` 收录 2026 年秋《深度学习》课程四次实验的报告（`报告.pdf`，另附 docx 源件），`03_实验代码/` 收录对应的完整代码与运行结果（`code/`、`results/`，实验一另附虚拟机重跑产物 `vm_rerun/`）。四份报告的页脚均标注了本仓库地址，可用于与报告存档互相核对。
 
 - 实验一：PyTorch 基础与梯度下降比较（学习率 0.01 / 0.1 / 0.5）
 - 实验二：多元线性回归与逻辑回归（基准 / 学习率 / 批大小三组对照）
@@ -61,14 +68,15 @@
 复现方式（Python 3.12，默认 CPU，首次运行图像实验需联网下载数据）：
 
 ```bash
+cd 03_实验代码
 pip install -r requirements.txt
-python lab1.py --lr 0.01 --out outputs/l1_lr001
-python lab2.py --task binary  --out outputs/l2_bin_base
-python lab3.py --dataset mnist --download --out outputs/l3_mnist
-python lab4.py --model lstm --seq-len 48 --out outputs/l4_lstm48
+python 实验01_郑凯文/code/lab1.py --lr 0.01 --out outputs/l1_lr001
+python 实验02_郑凯文/code/lab2.py --task binary --out outputs/l2_bin_base
+python 实验03_郑凯文/code/lab3.py --dataset mnist --download --out outputs/l3_mnist
+python 实验04_郑凯文/code/lab4.py --model lstm --seq-len 48 --out outputs/l4_lstm48
 ```
 
-各实验脚本共用 `lab_utils.py`，完整命令见各实验 `报告.pdf` 中的实验设置一节。
+各实验脚本共用 `lab_utils.py`，完整命令见 `02_实验报告/` 中对应 `报告.pdf` 的实验设置一节。
 
 ## 五、说明
 
