@@ -168,7 +168,7 @@
   .flow-arrow{display:grid;place-items:center;color:var(--muted);font-size:22px;padding-top:20px}
 
   /* ---------- capabilities ---------- */
-  .cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .cap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px}
   .cap{
     background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 20px;
     box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.25s;
@@ -177,6 +177,7 @@
   .cap:nth-child(2)::after{background:linear-gradient(90deg,var(--teal),#7fd8c8)}
   .cap:nth-child(3)::after{background:linear-gradient(90deg,var(--accent),#f6b183)}
   .cap:nth-child(4)::after{background:linear-gradient(90deg,#7c3aed,#c4a5ff)}
+  .cap:nth-child(5)::after{background:linear-gradient(90deg,#0d8f7f,#5fd0bd)}
   .cap:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
   .cap .ic{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;margin-bottom:16px}
   .cap h3{font-size:16px;font-weight:800;margin-bottom:8px}
@@ -446,7 +447,7 @@
       <span class="kicker"><span class="dot"></span>COMMUNITY EMERGENCY RESPONSE · 交互演示</span>
       <h1>让应急响应<br>从「有没有人管」<br>走向<em>「先管谁」</em></h1>
       <p class="lede"><b>社区应急响应平台</b> —— 面向梧桐苑的管理者、居民、志愿者三端，把突发事件的全流程处置压缩成一条可追踪的闭环。</p>
-      <p class="desc">大模型理解居民的自然语言描述，自动判定事件类型、紧急等级与响应建议；结合志愿者技能与在线状态生成调度方案，一键采纳即可派单；每日扫描近 3 天工单做聚集分析，主动推送风险预警。三端数据实时同步。</p>
+      <p class="desc">大模型理解居民的自然语言描述，自动判定事件类型、紧急等级与响应建议；深度学习语义匹配把志愿者技能与工单需求精准配对，结合在线状态生成调度方案，一键采纳即可派单；每日扫描近 3 天工单做高频聚集分析，主动推送风险预警。三端数据实时同步。</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#demo">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m8 5 11 7-11 7V5Z" fill="currentColor"/></svg>
@@ -526,7 +527,7 @@
     <div class="reveal">
       <span class="kicker"><span class="dot"></span>02 / AI CAPABILITIES</span>
       <h2 class="title">大模型不是加个聊天框，而是嵌进业务闭环</h2>
-      <p class="subtitle">四段 AI 能力分别对应「理解 → 生成 → 决策 → 预测」，每一段都直接产出可被系统执行的业务对象。</p>
+      <p class="subtitle">「大模型理解 + 深度学习语义匹配 + 规则算法」三层智能：从理解居民一句话，到把最合适的志愿者与工单精准配对，每一段都产出可被系统执行的业务对象。</p>
     </div>
     <div class="cap-grid reveal">
       <div class="cap">
@@ -542,9 +543,15 @@
         <ul><li>老人走失 / 医疗求助</li><li>积水 / 火情隐患</li><li>随工单同步推送</li></ul>
       </div>
       <div class="cap">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.5" stroke="#7c3aed" stroke-width="2"/><circle cx="18" cy="7" r="2.5" stroke="#7c3aed" stroke-width="2"/><circle cx="12" cy="18" r="2.5" stroke="#7c3aed" stroke-width="2"/><path d="M8 7l8 .5M7 8l4 8M17 9l-4 7" stroke="#7c3aed" stroke-width="1.6"/></svg></div>
+        <h3>深度学习语义匹配</h3>
+        <p>把技能与工单需求编码成向量，按语义相似度配对。</p>
+        <ul><li>向量化 + 余弦相似度</li><li>用词不同也能匹配</li><li>匹配度百分比高亮</li></ul>
+      </div>
+      <div class="cap">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="8" r="3" stroke="#e2662a" stroke-width="2"/><circle cx="17" cy="8" r="3" stroke="#e2662a" stroke-width="2"/><path d="M2 20c0-3 2.2-5 5-5s5 2 5 5M12 20c0-3 2.2-5 5-5s5 2 5 5" stroke="#e2662a" stroke-width="2" stroke-linecap="round"/></svg></div>
         <h3>智能调度与一键派单</h3>
-        <p>结合志愿者技能标签、在线状态与距离生成候选方案。</p>
+        <p>在语义匹配基础上，结合在线状态与距离生成候选方案。</p>
         <ul><li>技能匹配 + 就近优先</li><li>推荐最优人选</li><li>管理员一键采纳派单</li></ul>
       </div>
       <div class="cap">
@@ -606,7 +613,7 @@
                 </div>
                 <div class="coord-note">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>
-                  已自动定位到当前位置 · 位置仅保存在本机，仅用于本小区上报定位
+                  实际位置：梧桐苑 3 号楼附近 · 已自动解析详细地址，仅保存在本机
                 </div>
                 <button class="btn btn-primary" style="width:100%" id="btnSubmit">提交上报 · 生成工单</button>
               </div>
@@ -637,18 +644,18 @@
           <!-- step 2 -->
           <div class="panel" data-panel="2">
             <div class="p-head"><h3>管理端 · 智能调度台</h3><span class="pill">技能 × 在线 × 距离</span></div>
-            <p class="p-hint">系统按志愿者技能标签、在线状态与事发距离生成候选调度方案，管理员一键采纳即完成派单。</p>
+            <p class="p-hint">系统先用深度学习语义匹配算出志愿者与工单的匹配度，再结合在线状态与事发距离生成候选方案，管理员一键采纳即派单。</p>
             <table class="tbl">
-              <thead><tr><th>志愿者</th><th>技能标签</th><th>距事发地</th><th>状态</th></tr></thead>
+              <thead><tr><th>志愿者</th><th>技能标签</th><th>匹配度</th><th>距事发地</th><th>状态</th></tr></thead>
               <tbody>
-                <tr class="rec"><td>李文娟（推荐）</td><td>应急救护证 / 老人陪护</td><td>120 m</td><td><span class="badge">在线 · 可接单</span></td></tr>
-                <tr><td>陈 昊</td><td>应急救护证</td><td>260 m</td><td><span class="badge">在线 · 可接单</span></td></tr>
-                <tr><td>王 敏</td><td>社区巡查</td><td>90 m</td><td><span class="badge off">忙碌</span></td></tr>
-                <tr><td>赵 磊</td><td>秩序维护</td><td>410 m</td><td><span class="badge off">离线</span></td></tr>
+                <tr class="rec"><td>李文娟（推荐）</td><td>应急救护证 / 老人陪护</td><td><b style="color:#15803d">95%</b></td><td>120 m</td><td><span class="badge">在线 · 可接单</span></td></tr>
+                <tr><td>陈 昊</td><td>应急救护证</td><td>86%</td><td>260 m</td><td><span class="badge">在线 · 可接单</span></td></tr>
+                <tr><td>王 敏</td><td>社区巡查</td><td>61%</td><td>90 m</td><td><span class="badge off">忙碌</span></td></tr>
+                <tr><td>赵 磊</td><td>秩序维护</td><td>48%</td><td>410 m</td><td><span class="badge off">离线</span></td></tr>
               </tbody>
             </table>
             <div class="rec-note">
-              <div class="t">推荐理由：<b>具备老人陪护与应急救护技能</b>，距离最近且当前在线，预计 2 分钟内可到场。</div>
+              <div class="t">推荐理由：语义匹配度 <b>95%</b>，<b>具备老人陪护与应急救护技能</b>，距离最近且在线，预计 2 分钟内到场。</div>
               <button class="btn btn-accent btn-sm" id="btnDispatch">一键采纳并派单</button>
             </div>
           </div>
@@ -656,7 +663,17 @@
           <!-- step 3 -->
           <div class="panel" data-panel="3">
             <div class="p-head"><h3>志愿者端 · 就近响应</h3><span class="pill">工单状态实时同步</span></div>
-            <p class="p-hint">派单后状态在三端同步刷新：居民看到「处理中」，管理端看到接单人与到场进度。</p>
+            <p class="p-hint">志愿者在「任务大厅」看到按技能语义匹配高亮的工单，接单后状态在三端同步刷新。</p>
+            <div class="loop-box" style="text-align:left;background:linear-gradient(160deg,#f7faff,#eef4ff);border-color:#dbe6ff;margin-bottom:18px">
+              <h4 style="font-size:14px;color:var(--primary);margin-bottom:10px">志愿者端 · 任务大厅（语义匹配高亮）</h4>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);padding:8px 0;border-bottom:1px dashed var(--line)">
+                <span>北门 · 医疗求助（老人摔倒）<b style="color:var(--teal);background:var(--teal-soft);padding:3px 8px;border-radius:7px;margin-left:6px">与你技能匹配 · 匹配度 95%</b></span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:8px 0">
+                <span>3 号楼 · 火情隐患（电动车充电）</span><span style="font-size:11px">未匹配</span>
+              </div>
+              <button class="btn btn-primary btn-sm" style="margin-top:12px">只看与我匹配的工单</button>
+            </div>
             <div class="status-track">
               <span class="st-chip done">待审核</span><span class="st-chip on">处理中</span><span class="st-chip">已完成</span><span class="st-chip">已确认</span>
             </div>
@@ -693,22 +710,22 @@
             <p class="p-hint">系统每日扫描近 3 天工单，发现同类事件在同一区域聚集时主动推送预警，并在热力图上呈现事件密度。</p>
             <div class="alert">
               <div class="ai"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5M12 17h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
-              <div><h4>风险预警：3 号楼周边老人走失事件聚集</h4>
-              <p>近 3 天该区域已出现 3 起「老人走失」类上报，明显高于其他楼栋。建议在傍晚时段加强巡查，并核对独居老人信息卡佩戴情况。</p></div>
+              <div><h4>风险预警：三个高频热点已识别</h4>
+              <p>近 3 天出现 3 处高频聚集：3 号楼火情隐患、8 号楼积水、北门医疗求助，每处均达 3 起。零星 1~2 次的事件已过滤，只在地图上保留这些真正需要关注的热点。</p></div>
             </div>
             <div class="density-wrap">
               <div class="density-card">
                 <div class="dh">社区事件密度分布（示意）<span>近 3 天 · 按楼栋网格聚合</span></div>
                 <div class="heat" id="heat"></div>
-                <div class="legend">低 <i style="background:#e9eef7"></i><i style="background:#dbe7ff"></i><i style="background:#a9c4ff"></i><i style="background:#6f95f0"></i><i style="background:#e88a4f"></i><i style="background:#e2662a"></i> 高</div>
+                <div class="legend">仅显示高频热点（≥3 次） · 低频零星点已过滤 &nbsp; <i style="background:#e88a4f"></i><i style="background:#e2662a"></i> 高频</div>
               </div>
               <div class="insight">
                 <h4>聚集分析结果</h4>
                 <div class="row"><span>扫描窗口</span><b>近 3 天</b></div>
-                <div class="row"><span>同类事件</span><b>3 起</b></div>
-                <div class="row"><span>高密区域</span><b>3 号楼周边</b></div>
-                <div class="row"><span>高频时段</span><b>17:00–19:00</b></div>
-                <div class="row"><span>处置建议</span><b>加强巡查</b></div>
+                <div class="row"><span>热点阈值</span><b>≥ 3 次</b></div>
+                <div class="row"><span>高频热点</span><b>3 处</b></div>
+                <div class="row"><span>热点类型</span><b>火情 / 积水 / 医疗</b></div>
+                <div class="row"><span>热点半径</span><b>≤ 100 m</b></div>
               </div>
             </div>
           </div>
@@ -739,22 +756,22 @@
         <div class="arch-col c1">
           <div class="ah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="2.5" stroke="#1d4ed8" stroke-width="2"/><path d="M10 18h4" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/></svg>居民端 · H5 / 小程序</div>
           <div class="as">低门槛上报，进度随时可查</div>
-          <ul><li>首页一键上报大按钮</li><li>事件类型 / 描述 / 图片 / 位置</li><li>我的上报记录（时间倒序）</li><li>详情页查看完整事件与状态</li><li>完成后「确认完成」闭环</li></ul>
+          <ul><li>首页一键上报大按钮</li><li>登录自动定位，上报免选点</li><li>「实际位置」文字地址展示</li><li>我的上报记录（时间倒序）</li><li>完成后「确认完成」闭环</li></ul>
         </div>
         <div class="arch-col c2">
           <div class="ah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="#0d8f7f" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="#0d8f7f" stroke-width="2" stroke-linecap="round"/></svg>管理端 · Web 后台</div>
           <div class="as">看得见全局，派得出人手</div>
-          <ul><li>工单审核与状态流转</li><li>AI 解析结果与处置建议</li><li>智能调度台 / 一键派单</li><li>事件密度地图与热力图</li><li>每日聚集分析与风险预警</li></ul>
+          <ul><li>工单审核与状态流转</li><li>AI 助手自然语言问答</li><li>AI 解析结果与处置建议</li><li>智能调度台 / 匹配度 / 一键派单</li><li>高频热点地图与风险预警</li></ul>
         </div>
         <div class="arch-col c3">
           <div class="ah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="3.5" stroke="#e2662a" stroke-width="2"/><path d="M4.5 21c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5" stroke="#e2662a" stroke-width="2" stroke-linecap="round"/></svg>志愿者端 · 响应</div>
           <div class="as">接得到任务，回得来结果</div>
-          <ul><li>技能标签与在线状态维护</li><li>接收派单与事发位置</li><li>按分场景指引现场处置</li><li>接单 / 到场 / 完成状态回传</li><li>处置结果同步至工单</li></ul>
+          <ul><li>技能标签与在线状态维护</li><li>任务大厅语义匹配高亮</li><li>「只看与我匹配的工单」筛选</li><li>接收派单与文字地址位置</li><li>接单 / 到场 / 完成状态回传</li></ul>
         </div>
       </div>
       <div class="arch-base">
         <div class="l">共享后端 · 工单状态机 + 实时数据同步<span>待审核 → 处理中 → 已完成 → 已确认，全流程留痕可追溯</span></div>
-        <div class="r"><span>Supabase</span><span>三端实时同步</span><span>AI 结构化输出</span><span>每日定时扫描</span></div>
+        <div class="r"><span>Supabase</span><span>MiniMax 大模型</span><span>深度学习语义匹配</span><span>三端实时同步</span></div>
       </div>
     </div>
   </div>
@@ -772,7 +789,7 @@
       <div class="stat"><b><span class="cnt" data-to="30">0</span><sup>秒</sup></b><span>突发事件完成上报</span></div>
       <div class="stat"><b><span class="cnt" data-to="3">0</span><sup>端</sup></b><span>居民 / 管理员 / 志愿者联动</span></div>
       <div class="stat"><b><span class="cnt" data-to="3">0</span><sup>天</sup></b><span>工单聚集扫描窗口</span></div>
-      <div class="stat"><b><span class="cnt" data-to="37">0</span><sup>版</sup></b><span>持续迭代，当前线上 v37</span></div>
+      <div class="stat"><b><span class="cnt" data-to="42">0</span><sup>版</sup></b><span>持续迭代，当前线上 v42</span></div>
     </div>
   </div>
 </section>
@@ -805,10 +822,10 @@
         <div class="route">
           <h4>建议演示动线</h4>
           <ol>
-            <li>管理员登录 → 查看调度台、工单与事件热力图</li>
-            <li>居民登录 → 提交一条自然语言上报</li>
-            <li>回到管理端 → 查看 AI 解析结果并采纳派单</li>
-            <li>志愿者登录 → 接单并回传处置状态</li>
+            <li>管理员登录 → 查看调度台、工单与高频热点热力图</li>
+            <li>居民登录 → 提交自然语言上报，查看「实际位置」文字地址</li>
+            <li>回到管理端 → 查看 AI 解析结果、语义匹配度并采纳派单</li>
+            <li>志愿者登录 → 任务大厅看匹配高亮，点「只看与我匹配的工单」，接单回传</li>
             <li>居民端确认完成 → 闭环归档</li>
           </ol>
         </div>
@@ -820,7 +837,7 @@
 <footer>
   <div class="container f-in">
     <div><b>邻里守望 · 一键即达</b> &nbsp;|&nbsp; 社区应急响应平台 · AI 项目交互演示</div>
-    <div>演示数据为示意 &nbsp;·&nbsp; 线上应用 v37 &nbsp;·&nbsp; 2026</div>
+    <div>演示数据为示意 &nbsp;·&nbsp; 线上应用 v42 &nbsp;·&nbsp; 2026</div>
   </div>
 </footer>
 
@@ -995,8 +1012,7 @@
     if(!wrap) return;
     if(!wrap.children.length){
       var hot = [
-        [2,2,3],[2,3,4],[2,4,3],[3,2,4],[3,3,5],[3,4,4],[3,5,3],[4,3,3],[4,4,3],
-        [1,3,2],[2,1,2],[1,4,2],[4,2,2],[5,3,2]
+        [2,2,3],[2,3,4],[2,4,3],[3,2,4],[3,3,5],[3,4,4],[3,5,3],[4,3,3],[4,4,3]
       ];
       var map = {};
       hot.forEach(function(h){ map[h[0]+'-'+h[1]] = h[2]; });
